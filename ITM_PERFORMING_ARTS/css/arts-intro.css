@@ -1,0 +1,675 @@
+
+/* ==========================================
+   ITM PERFORMING ARTS CLUB
+   CINEMATIC INTRO ANIMATION
+   DANCE • MUSIC • THEATRE • LITERATURE
+   Fully isolated from the original website
+========================================== */
+
+.arts-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    box-sizing: border-box;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(111,34,91,.42), transparent 43%),
+        radial-gradient(ellipse at 12% 15%, rgba(91,25,65,.48), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(87,37,112,.32), transparent 38%),
+        linear-gradient(135deg, #080710, #1a0b1c 55%, #090711);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.arts-intro *,
+.arts-intro *::before,
+.arts-intro *::after {
+    box-sizing: border-box;
+}
+
+.arts-intro.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.arts-intro-active {
+    overflow: hidden;
+}
+
+/* BACKGROUND GLOW */
+
+.arts-intro-glow {
+    position: absolute;
+    inset: -20%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(237,22,137,.2), transparent 24%),
+        radial-gradient(circle at 20% 70%, rgba(163,59,209,.2), transparent 25%),
+        radial-gradient(circle at 80% 25%, rgba(240,43,155,.15), transparent 24%);
+    filter: blur(35px);
+    animation: artsIntroGlow 8s ease-in-out infinite alternate;
+}
+
+/* PARTICLES */
+
+.arts-intro-particles {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .55;
+    background-image:
+        radial-gradient(circle, #f7b9e8 1px, transparent 1.8px),
+        radial-gradient(circle, #d69bfa 1px, transparent 2px),
+        radial-gradient(circle, #f3bd42 1px, transparent 2px);
+    background-size: 95px 95px, 145px 145px, 190px 190px;
+    background-position: 0 0, 35px 55px, 75px 20px;
+    animation: artsIntroParticles 22s linear infinite;
+}
+
+/* DECORATIVE RINGS */
+
+.arts-intro::before,
+.arts-intro::after {
+    content: "";
+    position: absolute;
+    inset: 7%;
+    border: 1px solid rgba(237,22,137,.12);
+    border-radius: 50%;
+    transform: scaleX(1.35);
+    pointer-events: none;
+}
+
+.arts-intro::after {
+    inset: 15%;
+    border-color: rgba(214,155,250,.12);
+    transform: scaleX(1.15) rotate(-12deg);
+}
+
+.arts-intro .ring-one,
+.arts-intro .ring-two {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: 1px solid rgba(237,22,137,.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.arts-intro .ring-one {
+    width: min(75vw, 720px);
+    height: min(75vw, 720px);
+    animation: artsIntroRing 28s linear infinite;
+}
+
+.arts-intro .ring-two {
+    width: min(58vw, 550px);
+    height: min(58vw, 550px);
+    border-style: dashed;
+    border-color: rgba(214,155,250,.2);
+    animation: artsIntroRing 35s linear infinite reverse;
+}
+
+/* CENTRAL CONTENT */
+
+.arts-intro .arts-intro-center {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: min(90%, 650px);
+    animation: artsIntroReveal 1.4s ease both;
+}
+
+/* LOGO */
+
+.arts-intro .arts-intro-logo {
+    width: 145px;
+    height: 145px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+}
+
+.arts-intro .arts-intro-logo img {
+    width: 112px;
+    height: 112px;
+    max-width: none;
+    object-fit: contain;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 18px rgba(237,22,137,.55));
+    animation: artsIntroLogoPulse 3s ease-in-out infinite;
+}
+
+.arts-intro .logo-orbit {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(237,22,137,.75);
+    border-top-color: #f3bd42;
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(237,22,137,.2),
+                inset 0 0 18px rgba(163,59,209,.15);
+    animation: artsIntroRing 8s linear infinite;
+}
+
+.arts-intro .logo-orbit::before,
+.arts-intro .logo-orbit::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f3bd42;
+    box-shadow: 0 0 14px #f3bd42;
+}
+
+.arts-intro .logo-orbit::before {
+    top: 13px;
+    left: 23px;
+}
+
+.arts-intro .logo-orbit::after {
+    right: 12px;
+    bottom: 27px;
+    background: #ed1689;
+    box-shadow: 0 0 14px #ed1689;
+}
+
+/* INTRO TITLE */
+
+.arts-intro .arts-intro-title .intro-small-text {
+    display: block;
+    color: #f3bd42;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+}
+
+.arts-intro .arts-intro-title h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(55px, 8vw, 88px);
+    line-height: .95;
+    letter-spacing: 7px;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(237,22,137,.35);
+}
+
+.arts-intro .arts-intro-title h2 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(15px, 2.2vw, 23px);
+    letter-spacing: clamp(2px, .7vw, 6px);
+    margin: 13px 0 9px;
+    color: #f28acb;
+    font-weight: 600;
+}
+
+.arts-intro .arts-intro-title p {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #ded0e3;
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* FOUR ART PILLARS */
+
+
+/* ==========================================
+   FOUR ART PILLARS - CINEMATIC SIDE POP
+========================================== */
+
+.arts-intro .arts-pillar {
+    position: absolute;
+    z-index: 4;
+    width: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+/* LEFT SIDE ENTRANCE */
+
+.arts-intro .dance-pillar,
+.arts-intro .theatre-pillar {
+    animation-name: artsPillarFromLeft;
+    animation-duration: 1.3s;
+    animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* RIGHT SIDE ENTRANCE */
+
+.arts-intro .music-pillar,
+.arts-intro .literature-pillar {
+    animation-name: artsPillarFromRight;
+    animation-duration: 1.3s;
+    animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* STAGGERED APPEARANCE */
+
+.arts-intro .dance-pillar {
+    top: 16%;
+    left: 13%;
+    color: #f05a9d;
+    animation-delay: .3s;
+}
+
+.arts-intro .music-pillar {
+    top: 16%;
+    right: 13%;
+    color: #35c3d2;
+    animation-delay: .65s;
+}
+
+.arts-intro .theatre-pillar {
+    bottom: 15%;
+    left: 13%;
+    color: #c18bea;
+    animation-delay: 1s;
+}
+
+.arts-intro .literature-pillar {
+    bottom: 15%;
+    right: 13%;
+    color: #f3bd42;
+    animation-delay: 1.35s;
+}
+
+/* SYMBOL DESIGN */
+
+.arts-intro .pillar-symbol {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    font-size: 34px;
+    background: rgba(28,12,32,.88);
+    border: 1px solid currentColor;
+    box-shadow: 0 0 25px currentColor;
+    margin-bottom: 10px;
+
+    animation: artsSymbolFloat 3.5s ease-in-out 2s infinite;
+}
+
+/* SYMBOL LABELS */
+
+.arts-intro .pillar-name {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.arts-intro .pillar-caption {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #d5c6d9;
+    font-size: 11px;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* MUSIC NOTES AND LITERATURE SPARKLE */
+
+.arts-intro .floating-notes,
+.arts-intro .floating-book {
+    position: absolute;
+    top: -18px;
+    right: 4px;
+    color: #fff;
+    font-size: 18px;
+    opacity: .75;
+    animation: artsIntroNoteFloat 3s ease-in-out infinite;
+}
+
+/* LEFT POP ANIMATION */
+
+@keyframes artsPillarFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-110vw) scale(.45) rotate(-18deg);
+        filter: blur(8px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateX(12px) scale(1.12) rotate(4deg);
+        filter: blur(0);
+    }
+
+    85% {
+        transform: translateX(-5px) scale(.96) rotate(-2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+/* RIGHT POP ANIMATION */
+
+@keyframes artsPillarFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(110vw) scale(.45) rotate(18deg);
+        filter: blur(8px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateX(-12px) scale(1.12) rotate(-4deg);
+        filter: blur(0);
+    }
+
+    85% {
+        transform: translateX(5px) scale(.96) rotate(2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+/* GENTLE SYMBOL FLOAT */
+
+@keyframes artsSymbolFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-9px) scale(1.07);
+    }
+}
+
+
+/* LOADER */
+
+.arts-intro .arts-intro-loader {
+    width: 145px;
+    height: 3px;
+    margin-top: 28px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255,255,255,.15);
+}
+
+.arts-intro .arts-intro-loader span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#ed1689,#d69bfa,#f3bd42);
+    box-shadow: 0 0 12px #ed1689;
+    animation: artsIntroLoading 2s ease-in-out infinite;
+}
+
+/* FOOTER */
+
+.arts-intro .arts-intro-footer {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    color: #d8c9df;
+    font-size: 10px;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+.arts-intro .arts-intro-footer span {
+    color: #f3bd42;
+    margin: 0 7px;
+}
+
+/* SKIP BUTTON */
+
+.arts-intro .arts-skip-intro {
+    position: absolute;
+    right: 35px;
+    bottom: 30px;
+    z-index: 10;
+    padding: 9px 16px;
+    border: 1px solid rgba(237,22,137,.65);
+    border-radius: 25px;
+    color: #fff;
+    background: rgba(20,8,24,.8);
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.arts-intro .arts-skip-intro:hover {
+    background: #ed1689;
+    box-shadow: 0 0 18px rgba(237,22,137,.5);
+}
+
+.arts-intro .arts-skip-intro span {
+    margin-left: 7px;
+}
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes artsIntroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.94);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes artsIntroLogoPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+@keyframes artsIntroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@keyframes artsIntroParticles {
+    from { background-position: 0 0, 35px 55px, 75px 20px; }
+    to { background-position: 0 -300px, 35px -200px, 75px -400px; }
+}
+
+@keyframes artsIntroRing {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+@keyframes artsIntroGlow {
+    from { transform: translate(-2%,-1%) scale(1); }
+    to { transform: translate(2%,2%) scale(1.08); }
+}
+
+@keyframes artsIntroLoading {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(250%); }
+}
+
+@keyframes artsIntroNoteFloat {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .arts-intro .arts-pillar {
+        width: 140px;
+    }
+
+    .arts-intro .dance-pillar,
+    .arts-intro .theatre-pillar {
+        left: 5%;
+    }
+
+    .arts-intro .music-pillar,
+    .arts-intro .literature-pillar {
+        right: 5%;
+    }
+
+    .arts-intro .pillar-symbol {
+        width: 62px;
+        height: 62px;
+        font-size: 29px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .arts-intro .arts-intro-center {
+        width: 94%;
+        animation-name: artsIntroMobileReveal;
+    }
+
+    .arts-intro .arts-intro-logo {
+        width: 105px;
+        height: 105px;
+        margin-bottom: 12px;
+    }
+
+    .arts-intro .arts-intro-logo img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .arts-intro .arts-intro-title h1 {
+        font-size: 55px;
+    }
+
+    .arts-intro .arts-intro-title h2 {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .arts-intro .arts-intro-title p {
+        font-size: 12px;
+    }
+
+    .arts-intro .arts-pillar {
+        width: 115px;
+    }
+
+    .arts-intro .pillar-symbol {
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+        margin-bottom: 5px;
+    }
+
+    .arts-intro .pillar-name {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .arts-intro .pillar-caption {
+        font-size: 9px;
+    }
+
+    .arts-intro .dance-pillar,
+    .arts-intro .music-pillar {
+        top: 8%;
+    }
+
+    .arts-intro .dance-pillar,
+    .arts-intro .theatre-pillar {
+        left: 2%;
+    }
+
+    .arts-intro .music-pillar,
+    .arts-intro .literature-pillar {
+        right: 2%;
+    }
+
+    .arts-intro .theatre-pillar,
+    .arts-intro .literature-pillar {
+        bottom: 13%;
+    }
+
+    .arts-intro .arts-intro-footer {
+        bottom: 5%;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .arts-intro .arts-intro-footer span {
+        margin: 0 3px;
+    }
+
+    .arts-intro .arts-skip-intro {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 1%;
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+
+    .arts-intro .ring-one {
+        width: 90vw;
+        height: 90vw;
+    }
+
+    .arts-intro .ring-two {
+        width: 70vw;
+        height: 70vw;
+    }
+}
+
+@keyframes artsIntroMobileReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.88);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(.9);
+        filter: blur(0);
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .arts-intro *,
+    .arts-intro::before,
+    .arts-intro::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

@@ -1,0 +1,147 @@
+/* =================================
+   RESPONSIVE DESIGN
+   ITM PERFORMING ARTS CLUB
+================================= */
+
+/* TABLETS AND SMALL LAPTOPS */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .intro-content {
+        gap: 30px;
+    }
+}
+
+/* MOBILE DEVICES */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+    }
+
+    .logo-area img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo-area h2 {
+        font-size: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #0B0D16;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 15px 0;
+        border-top: 1px solid rgba(236, 101, 213, 0.3);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero {
+        height: 75vh;
+        min-height: 500px;
+    }
+
+    .hero-content {
+        left: 7%;
+        right: 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .hero-bottom {
+        display: none;
+    }
+
+    .intro-content {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-content img {
+        max-height: 300px;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-padding {
+        padding: 65px 7%;
+    }
+
+    .join-section h2 {
+        font-size: 30px;
+    }
+}
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 400px) {
+
+    .logo-area h2 {
+        font-size: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instagram-card {
+        padding: 25px 18px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}

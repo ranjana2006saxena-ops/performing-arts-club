@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Admin Login | ITM Performing Arts Club</title>
+
+    <link rel="stylesheet" href="CSS/arts-style.css">
+
+    <style>
+        .admin-login-section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #180d20, #35172f, #1c142b);
+        }
+
+        .admin-login-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 32px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .admin-login-card img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+        }
+
+        .admin-login-card h1 {
+            color: #fff;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .admin-login-card p {
+            color: #d6bfd7;
+            margin-bottom: 25px;
+        }
+
+        .admin-login-card input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 17px;
+            border: 1px solid #75436f;
+            border-radius: 8px;
+            background: #25182c;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .admin-login-card input:focus {
+            border-color: #e58ac5;
+        }
+
+        .admin-login-card button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #b34c91, #7545a5);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .admin-login-card button:hover {
+            opacity: 0.9;
+        }
+
+        #login-message {
+            margin-top: 18px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 22px;
+            color: #e8a4d0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="admin-login-section">
+
+        <div class="admin-login-card">
+
+            <img src="Images/arts-logo.jpeg"
+                 alt="ITM Performing Arts Club Logo">
+
+            <h1>Super Admin Login</h1>
+
+            <p>ITM Performing Arts Club</p>
+
+            <form id="admin-login-form">
+
+                <input
+                    type="email"
+                    id="admin-email"
+                    placeholder="Enter Admin Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="admin-password"
+                    placeholder="Enter Password"
+                    required
+                >
+
+                <button type="submit" id="login-btn">
+                    Login to Dashboard
+                </button>
+
+            </form>
+
+            <p id="login-message" role="status"></p>
+
+            <a href="index-arts.html" class="back-home">
+                ← Back to Website
+            </a>
+
+        </div>
+
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/supabase-config.js"></script>
+
+    <script src="JS/admin-login.js"></script>
+
+</body>
+</html>

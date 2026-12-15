@@ -1,0 +1,2104 @@
+
+/* ============================================
+   ITM DANCE CLUB
+   ROYAL MAROON • ANTIQUE GOLD • IVORY
+============================================ */
+
+:root {
+    --maroon: #641b2d;
+    --deep-maroon: #3d101d;
+    --dark-maroon: #260d16;
+    --gold: #d5a83c;
+    --light-gold: #f0d58b;
+    --ivory: #fff8e9;
+    --cream: #f6eddc;
+    --charcoal: #251d20;
+    --muted: #a99a91;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    transition: 0.3s ease;
+}
+
+
+/* ============================================
+   NAVIGATION
+============================================ */
+
+.dance-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    min-height: 88px;
+    padding: 10px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255, 248, 233, 0.97);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(38, 13, 22, 0.12);
+    backdrop-filter: blur(15px);
+}
+
+.dance-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+}
+
+.dance-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+}
+
+.brand-text h2 {
+    color: var(--maroon);
+    font-size: 19px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.brand-text span {
+    color: #92703a;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.dance-navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.dance-navbar .nav-links a {
+    text-decoration: none;
+    color: var(--deep-maroon);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.4px;
+}
+
+.dance-navbar .nav-links a:hover {
+    color: #bd8730;
+}
+
+.dance-navbar .nav-links .nav-join {
+    padding: 12px 22px;
+    color: white;
+    background: var(--maroon);
+    border-radius: 4px;
+}
+
+.dance-navbar .nav-links .nav-join:hover {
+    background: var(--gold);
+    color: var(--deep-maroon);
+}
+
+.dance-navbar .menu-toggle {
+    display: none;
+}
+
+
+/* ============================================
+   HERO
+============================================ */
+
+.dance-hero {
+    min-height: 88vh;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    padding: 90px 10%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(38, 13, 22, 0.96),
+            rgba(61, 16, 29, 0.84),
+            rgba(61, 16, 29, 0.48)
+        ),
+        url("../Images/dance-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 20px;
+
+    border: 1px solid rgba(213, 168, 60, 0.45);
+    pointer-events: none;
+}
+
+.hero-pattern {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0.11;
+
+    background-image:
+        radial-gradient(
+            circle at 20% 30%,
+            transparent 0,
+            transparent 90px,
+            var(--gold) 91px,
+            transparent 93px
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            transparent 0,
+            transparent 130px,
+            var(--gold) 131px,
+            transparent 133px
+        );
+
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-eyebrow {
+    color: var(--light-gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gold-line {
+    height: 1px;
+    width: 35px;
+    background: var(--gold);
+}
+
+.dance-hero h1 {
+    color: var(--ivory);
+    font-size: clamp(45px, 7vw, 88px);
+    line-height: 1.08;
+    letter-spacing: 2px;
+    margin: 30px 0;
+}
+
+.dance-hero h1 span {
+    color: var(--gold);
+}
+
+.dance-hero p {
+    color: #e8d8ce;
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+.gold-btn,
+.outline-btn {
+    display: inline-block;
+    padding: 15px 27px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.gold-btn {
+    color: var(--deep-maroon);
+    background: linear-gradient(
+        120deg,
+        #b98229,
+        #f0d58b,
+        #c99a38
+    );
+    border: 1px solid var(--gold);
+}
+
+.gold-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(213, 168, 60, 0.3);
+}
+
+.outline-btn {
+    color: var(--ivory);
+    border: 1px solid var(--gold);
+}
+
+.outline-btn:hover {
+    background: var(--gold);
+    color: var(--deep-maroon);
+}
+
+.hero-bottom-text {
+    margin-top: 75px;
+    display: flex;
+    gap: 17px;
+    color: var(--light-gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hero-bottom-text span:nth-child(even) {
+    color: var(--gold);
+}
+
+.hero-side-label {
+    position: absolute;
+    right: 35px;
+    top: 45%;
+    writing-mode: vertical-rl;
+
+    color: rgba(240, 213, 139, 0.6);
+    letter-spacing: 5px;
+    font-size: 10px;
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 35px;
+    right: 10%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--light-gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.hero-scroll span {
+    height: 35px;
+    width: 1px;
+    background: var(--gold);
+}
+
+
+/* ============================================
+   COMMON SECTIONS
+============================================ */
+
+.dance-section {
+    padding: 100px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-tag {
+    color: #a37a32;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    color: var(--deep-maroon);
+    font-size: clamp(28px, 4vw, 43px);
+    margin: 17px 0;
+    letter-spacing: 1px;
+}
+
+.section-heading h2 span {
+    color: #b48a36;
+}
+
+.section-heading p {
+    color: #77676a;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ============================================
+   ABOUT
+============================================ */
+
+.about-section {
+    background: var(--ivory);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-image {
+    position: relative;
+    padding: 12px;
+    border: 1px solid var(--gold);
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 14px;
+    color: white;
+    background: rgba(61, 16, 29, 0.9);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.about-content .small-gold-text {
+    color: #a37a32;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.about-content h3 {
+    color: var(--deep-maroon);
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.about-content p {
+    color: #6f6061;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--maroon);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+}
+
+.text-link:hover {
+    color: #bd8730;
+}
+
+
+/* ============================================
+   DANCE EXPRESSIONS
+============================================ */
+
+.expressions-section {
+    background: #f0e5d2;
+}
+
+.expression-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.expression-card {
+    min-height: 350px;
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid rgba(213, 168, 60, 0.65);
+    box-shadow: 0 10px 30px rgba(61, 16, 29, 0.12);
+
+    transition: 0.4s;
+}
+
+.classical-card {
+    background-image:
+        linear-gradient(0deg, rgba(38,13,22,.95), rgba(38,13,22,.12)),
+        url("../Images/classical-dance.jpg");
+}
+
+.group-card {
+    background-image:
+        linear-gradient(0deg, rgba(38,13,22,.95), rgba(38,13,22,.12)),
+        url("../Images/group-dance.jpg");
+}
+
+.stage-card {
+    background-image:
+        linear-gradient(0deg, rgba(38,13,22,.95), rgba(38,13,22,.12)),
+        url("../Images/stage-dance.jpg");
+}
+
+.expression-card:hover {
+    transform: translateY(-8px);
+}
+
+.expression-number {
+    color: var(--light-gold);
+    font-size: 35px;
+    font-family: Georgia, serif;
+}
+
+.expression-content span {
+    color: var(--light-gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.expression-content h3 {
+    color: white;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.expression-content p {
+    color: #e8d8ce;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+
+/* ============================================
+   ACTIVITIES
+============================================ */
+
+.activities-section {
+    background: var(--deep-maroon);
+}
+
+.activities-section .section-heading h2 {
+    color: var(--ivory);
+}
+
+.activities-section .section-heading p {
+    color: #d5c0b5;
+}
+
+.activities-section .section-tag {
+    color: var(--light-gold);
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.activity-card {
+    padding: 32px 22px;
+    text-align: center;
+
+    background: rgba(255, 248, 233, 0.055);
+    border: 1px solid rgba(213, 168, 60, 0.3);
+
+    transition: 0.3s;
+}
+
+.activity-card:hover {
+    background: rgba(255, 248, 233, 0.1);
+    border-color: var(--gold);
+    transform: translateY(-7px);
+}
+
+.activity-icon {
+    display: block;
+    color: var(--gold);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.activity-card h3 {
+    color: var(--light-gold);
+    font-size: 18px;
+}
+
+.activity-card p {
+    color: #d8c4bd;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.practice-strip {
+    margin-top: 55px;
+    padding: 30px 35px;
+
+    display: flex;
+    justify-content: space-around;
+    gap: 25px;
+    flex-wrap: wrap;
+
+    border: 1px solid var(--gold);
+    background: rgba(255, 248, 233, 0.06);
+}
+
+.practice-label {
+    color: var(--light-gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.practice-strip h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 0;
+}
+
+
+/* ============================================
+   COORDINATOR
+============================================ */
+
+.coordinator-section {
+    background: var(--cream);
+}
+
+.coordinator-card {
+    max-width: 900px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 50px;
+    align-items: center;
+
+    padding: 35px;
+
+    background: var(--ivory);
+    border: 1px solid var(--gold);
+    box-shadow: 0 12px 35px rgba(61, 16, 29, 0.08);
+}
+
+.coordinator-photo {
+    padding: 8px;
+    border: 1px solid var(--gold);
+}
+
+.coordinator-photo img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+.coordinator-details > span {
+    color: #a37a32;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.coordinator-details h3 {
+    color: var(--deep-maroon);
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin: 18px 0 8px;
+}
+
+.coordinator-details h4 {
+    color: #a37a32;
+    font-size: 14px;
+}
+
+.coordinator-line {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 22px 0;
+}
+
+.coordinator-details p {
+    color: #76666a;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* ============================================
+   EVENTS
+============================================ */
+
+.events-section {
+    background: var(--ivory);
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.event-image {
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid white;
+    outline: 1px solid var(--gold);
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.event-image:hover img {
+    transform: scale(1.08);
+}
+
+.event-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(38, 13, 22, 0.9)
+    );
+}
+
+.event-overlay span {
+    color: var(--light-gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.event-overlay h3 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 0;
+}
+
+
+/* ============================================
+   GALLERY
+============================================ */
+
+.gallery-section {
+    background: #f0e5d2;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+
+    border: 3px solid white;
+    outline: 1px solid rgba(213, 168, 60, 0.65);
+
+    transition: 0.4s;
+}
+
+.gallery-grid img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(61, 16, 29, 0.18);
+}
+
+.instagram-link {
+    display: block;
+    width: fit-content;
+    margin: 45px auto 0;
+
+    padding: 15px 25px;
+
+    color: var(--maroon);
+    border: 1px solid var(--gold);
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.instagram-link:hover {
+    background: var(--maroon);
+    color: white;
+}
+
+
+/* ============================================
+   JOIN SECTION
+============================================ */
+
+.join-section {
+    position: relative;
+    overflow: hidden;
+
+    padding: 100px 20px;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #812c40,
+            #3d101d 75%
+        );
+
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+}
+
+.join-decoration {
+    color: rgba(213, 168, 60, 0.15);
+    font-size: 180px;
+    position: absolute;
+    top: 0;
+    left: 8%;
+}
+
+.join-section > span {
+    color: var(--light-gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.join-section h2 {
+    color: white;
+    font-size: clamp(35px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.join-section h2 em {
+    color: var(--light-gold);
+    font-family: Georgia, serif;
+}
+
+.join-section p {
+    max-width: 550px;
+    margin: auto;
+    color: #eadbd3;
+    line-height: 1.8;
+}
+
+.join-section .gold-btn {
+    margin-top: 35px;
+}
+
+
+/* ============================================
+   FOOTER
+============================================ */
+
+.dance-footer {
+    background: #1c1015;
+    color: white;
+    padding: 65px 8% 20px;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+}
+
+.footer-brand h3 {
+    color: var(--light-gold);
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin: 18px 0 8px;
+}
+
+.footer-brand p {
+    color: #c6b1aa;
+    font-size: 13px;
+}
+
+.footer-links h4,
+.footer-social h4 {
+    color: var(--light-gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.footer-links a,
+.footer-social a {
+    display: block;
+    color: #c6b1aa;
+    text-decoration: none;
+    font-size: 13px;
+    margin: 13px 0;
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(213, 168, 60, 0.25);
+    padding-top: 22px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p,
+.footer-bottom span {
+    color: #a99a91;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 1050px) {
+
+    .dance-navbar {
+        padding: 10px 4%;
+    }
+
+    .dance-navbar .nav-links {
+        gap: 14px;
+    }
+
+    .dance-navbar .nav-links a {
+        font-size: 11px;
+    }
+
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 850px) {
+
+    .dance-navbar {
+        min-height: 75px;
+    }
+
+    .dance-navbar .menu-toggle {
+        display: block;
+        background: var(--maroon);
+        color: white;
+        border: none;
+        padding: 9px 13px;
+        font-size: 23px;
+        cursor: pointer;
+    }
+
+    .dance-navbar .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 12px 5%;
+        background: var(--ivory);
+        border-bottom: 2px solid var(--gold);
+    }
+
+    .dance-navbar .nav-links.show-menu {
+        display: flex;
+    }
+
+    .dance-navbar .nav-links a {
+        padding: 14px 10px;
+        font-size: 14px;
+        border-bottom: 1px solid #e7d9c3;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .expression-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .coordinator-card {
+        grid-template-columns: 250px 1fr;
+        gap: 25px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .dance-hero {
+        min-height: 80vh;
+        padding: 65px 8%;
+        background-position: 60% center;
+    }
+
+    .hero-overlay {
+        inset: 10px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .dance-hero h1 {
+        font-size: 43px;
+    }
+
+    .dance-hero p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-bottom-text {
+        margin-top: 45px;
+        font-size: 8px;
+        gap: 9px;
+    }
+
+    .hero-side-label {
+        display: none;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+    .dance-section {
+        padding: 70px 7%;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .expression-grid,
+    .activity-grid,
+    .event-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expression-card {
+        min-height: 310px;
+    }
+
+    .about-image img {
+        height: 290px;
+    }
+
+    .practice-strip {
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    .coordinator-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .coordinator-photo {
+        max-width: 290px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .coordinator-photo img {
+        height: 300px;
+    }
+
+    .event-image {
+        height: 280px;
+    }
+
+    .gallery-grid img {
+        height: 280px;
+    }
+
+    .join-section {
+        padding: 75px 8%;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .dance-brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand-text h2 {
+        font-size: 15px;
+    }
+
+    .brand-text span {
+        font-size: 7px;
+    }
+}
+
+/* ============================================
+   HERO SECTION - FINAL POSITIONING FIX
+============================================ */
+
+.dance-hero {
+    min-height: calc(100svh - 100px);
+    box-sizing: border-box;
+
+    padding: 100px 10% 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    overflow: hidden;
+
+    background-color: #260d16;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(30, 9, 18, 0.91) 0%,
+            rgba(61, 16, 29, 0.76) 55%,
+            rgba(61, 16, 29, 0.45) 100%
+        ),
+        url("../Images/dance-hero.jpg");
+
+    background-size: cover;
+    background-position: center center;
+}
+
+.dance-hero .hero-content {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 900px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin: 0;
+    padding: 20px 0;
+    transform: none;
+}
+
+.dance-hero h1 {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    margin: 28px 0;
+
+    font-size: clamp(42px, 6.2vw, 82px);
+    line-height: 1.15;
+
+    overflow: visible;
+    padding: 5px 0;
+
+    color: #fff8e9;
+}
+
+.dance-hero .hero-eyebrow {
+    margin-bottom: 5px;
+}
+
+.dance-hero .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+
+    margin-top: 28px;
+}
+
+.dance-hero .hero-bottom-text {
+    display: flex;
+    position: relative;
+
+    margin-top: 45px;
+    padding: 0;
+
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    color: #f0d58b;
+}
+
+.dance-hero .hero-scroll {
+    z-index: 5;
+}
+
+@media (max-width: 600px) {
+
+    .dance-hero {
+        min-height: calc(100svh - 75px);
+        padding: 65px 8%;
+    }
+
+    .dance-hero h1 {
+        font-size: clamp(39px, 11vw, 53px);
+        line-height: 1.16;
+    }
+
+    .dance-hero .hero-buttons {
+        gap: 12px;
+    }
+
+    .dance-hero .hero-bottom-text {
+        margin-top: 30px;
+        gap: 10px;
+    }
+}
+
+/* ============================================
+   ANIMATED DANCE BACKGROUND
+   ROYAL GOLDEN MOTION
+============================================ */
+
+.dance-hero {
+    isolation: isolate;
+}
+
+.dance-motion-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* FLOATING MUSICAL AND ARTISTIC SYMBOLS */
+
+.dance-symbol {
+    position: absolute;
+    color: #e5bd60;
+    opacity: 0.23;
+    font-size: 35px;
+
+    animation: danceFloat 8s ease-in-out infinite;
+}
+
+.symbol-one {
+    top: 20%;
+    right: 20%;
+    animation-delay: 0s;
+}
+
+.symbol-two {
+    top: 65%;
+    right: 35%;
+    font-size: 45px;
+    animation-delay: 2s;
+}
+
+.symbol-three {
+    top: 35%;
+    right: 8%;
+    font-size: 25px;
+    animation-delay: 4s;
+}
+
+.symbol-four {
+    top: 75%;
+    left: 45%;
+    font-size: 38px;
+    animation-delay: 1s;
+}
+
+.symbol-five {
+    top: 15%;
+    left: 55%;
+    font-size: 22px;
+    animation-delay: 3s;
+}
+
+@keyframes danceFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.12;
+    }
+
+    50% {
+        transform: translateY(-35px) rotate(25deg);
+        opacity: 0.4;
+    }
+}
+
+
+/* GOLDEN DANCE ORBITS */
+
+.golden-orbit {
+    position: absolute;
+
+    border: 1px solid rgba(213, 168, 60, 0.15);
+    border-radius: 50%;
+
+    animation: orbitMotion 15s ease-in-out infinite;
+}
+
+.orbit-one {
+    width: 270px;
+    height: 270px;
+    top: 15%;
+    right: 12%;
+}
+
+.orbit-two {
+    width: 160px;
+    height: 160px;
+    bottom: 8%;
+    left: 38%;
+
+    animation-delay: 3s;
+}
+
+@keyframes orbitMotion {
+
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: scale(1.12) rotate(45deg);
+        opacity: 0.8;
+    }
+}
+
+
+/* SOFT GOLDEN LIGHT EFFECTS */
+
+.dance-glow {
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    background: radial-gradient(
+        circle,
+        rgba(213, 168, 60, 0.12),
+        transparent 70%
+    );
+
+    border-radius: 50%;
+
+    animation: glowDance 7s ease-in-out infinite;
+}
+
+.glow-one {
+    top: 10%;
+    right: 25%;
+}
+
+.glow-two {
+    bottom: 5%;
+    left: 20%;
+    animation-delay: 3s;
+}
+
+@keyframes glowDance {
+
+    0%, 100% {
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: 0.9;
+    }
+}
+
+
+/* KEEP CONTENT ABOVE ANIMATION */
+
+.dance-hero .hero-content {
+    z-index: 5;
+}
+
+.dance-hero .hero-overlay {
+    z-index: 2;
+}
+
+.dance-hero .hero-side-label,
+.dance-hero .hero-scroll {
+    z-index: 5;
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .dance-motion-bg *,
+    .dance-motion-bg {
+        animation: none !important;
+    }
+}
+
+/* ============================================
+   ITM DANCE CLUB
+   CINEMATIC OPENING INTRO
+============================================ */
+
+body.intro-active {
+    overflow: hidden;
+}
+
+.dance-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #70263a 0%,
+            #3d101d 48%,
+            #1c0b12 100%
+        );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+/* EXIT ANIMATION */
+
+.dance-intro.intro-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* BACKGROUND DECORATION */
+
+.intro-decoration {
+    position: absolute;
+
+    width: min(75vw, 650px);
+    aspect-ratio: 1;
+
+    border: 1px solid rgba(213, 168, 60, 0.25);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 50px rgba(213, 168, 60, 0.08),
+        inset 0 0 50px rgba(213, 168, 60, 0.05);
+
+    animation: introRotate 25s linear infinite;
+}
+
+.intro-decoration::before,
+.intro-decoration::after {
+    content: "";
+
+    position: absolute;
+    inset: 25px;
+
+    border: 1px dashed rgba(213, 168, 60, 0.3);
+    border-radius: 50%;
+}
+
+.intro-decoration::after {
+    inset: 55px;
+    border-style: solid;
+}
+
+@keyframes introRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* FLOATING PARTICLES */
+
+.intro-particles span {
+    position: absolute;
+
+    color: #e8c46e;
+    font-size: 25px;
+
+    animation: introParticle 5s ease-in-out infinite;
+}
+
+.intro-particles span:nth-child(1) {
+    top: 15%;
+    left: 20%;
+}
+
+.intro-particles span:nth-child(2) {
+    top: 30%;
+    right: 18%;
+    animation-delay: 1s;
+}
+
+.intro-particles span:nth-child(3) {
+    bottom: 20%;
+    left: 15%;
+    animation-delay: 2s;
+}
+
+.intro-particles span:nth-child(4) {
+    bottom: 15%;
+    right: 20%;
+    animation-delay: 0.5s;
+}
+
+.intro-particles span:nth-child(5) {
+    top: 18%;
+    right: 35%;
+    animation-delay: 1.5s;
+}
+
+.intro-particles span:nth-child(6) {
+    bottom: 30%;
+    left: 30%;
+    animation-delay: 2.5s;
+}
+
+@keyframes introParticle {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.25;
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(90deg);
+        opacity: 1;
+    }
+}
+
+
+/* MAIN INTRO CONTENT */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    text-align: center;
+    padding: 25px;
+
+    animation: introReveal 1.2s ease both;
+}
+
+@keyframes introReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* LOGO */
+
+.intro-logo-ring {
+    width: 180px;
+    height: 180px;
+
+    padding: 8px;
+
+    border: 2px solid #d5a83c;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(213, 168, 60, 0.4),
+        0 0 60px rgba(213, 168, 60, 0.15);
+
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+.intro-inner-ring {
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid #f0d58b;
+    border-radius: 50%;
+
+    padding: 5px;
+}
+
+.intro-inner-ring img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(213, 168, 60, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 45px rgba(213, 168, 60, 0.55);
+    }
+}
+
+
+/* TITLE */
+
+.intro-line {
+    width: 65px;
+    height: 2px;
+
+    background: #d5a83c;
+    margin: 27px 0;
+}
+
+.intro-welcome {
+    color: #f0d58b;
+    font-size: 11px;
+    letter-spacing: 6px;
+}
+
+.intro-content h1 {
+    color: #fff8e9;
+
+    font-size: clamp(30px, 5vw, 55px);
+    letter-spacing: 4px;
+
+    margin: 17px 0;
+
+    font-family: Georgia, serif;
+}
+
+.intro-content p {
+    color: #d5a83c;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+
+/* LOADING BAR */
+
+.intro-loader {
+    width: 180px;
+    height: 2px;
+
+    margin-top: 30px;
+
+    background: rgba(255, 248, 233, 0.2);
+    overflow: hidden;
+}
+
+.intro-loader span {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: #f0d58b;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    animation: introLoading 2.7s ease-in-out forwards;
+}
+
+@keyframes introLoading {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.intro-loading-text {
+    margin-top: 13px;
+
+    color: #c5a76b;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* CORNER TEXT */
+
+.intro-corner-text {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+
+    writing-mode: vertical-rl;
+
+    color: rgba(240, 213, 139, 0.5);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+
+/* SKIP BUTTON */
+
+.intro-skip {
+    position: absolute;
+    right: 35px;
+    bottom: 30px;
+
+    background: transparent;
+    border: 1px solid rgba(213, 168, 60, 0.5);
+
+    padding: 12px 20px;
+
+    color: #f0d58b;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    z-index: 5;
+
+    transition: 0.3s;
+}
+
+.intro-skip:hover {
+    background: #d5a83c;
+    color: #3d101d;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .intro-logo-ring {
+        width: 145px;
+        height: 145px;
+    }
+
+    .intro-content h1 {
+        font-size: 30px;
+        letter-spacing: 2px;
+    }
+
+    .intro-content p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .intro-decoration {
+        width: 90vw;
+    }
+
+    .intro-corner-text {
+        display: none;
+    }
+
+    .intro-skip {
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro-decoration,
+    .intro-particles span,
+    .intro-logo-ring,
+    .intro-content,
+    .intro-loader span {
+        animation: none !important;
+    }
+
+    .intro-loader span {
+        transform: scaleX(1);
+    }
+}
+/* ==========================================
+   FIX: PERFECTLY CENTERED DANCE CLUB LOGO
+========================================== */
+
+.dance-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+.intro-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* LOGO EXACTLY AT SCREEN CENTRE */
+.intro-logo-ring {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    translate: -50% -50%;
+
+    width: 230px;
+    height: 230px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    z-index: 10;
+}
+
+/* LOGO IMAGE CENTRE */
+.intro-inner-ring {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.intro-logo-ring img {
+    display: block;
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    object-position: center;
+    margin: auto;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .intro-logo-ring {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+/* ==========================================
+   DANCE INTRO - FINAL CENTERED LAYOUT
+   TITLE ABOVE LOGO + POP-UP TEXT ANIMATION
+========================================== */
+
+.dance-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+/* MAIN INTRO CONTENT */
+.intro-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* WELCOME TEXT */
+.intro-welcome {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 175px);
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    animation: introTextPop 0.8s ease-out both;
+    z-index: 12;
+}
+
+/* CLUB TITLE - JUST ABOVE LOGO */
+.intro-content h1 {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 130px);
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 90%;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(22px, 4vw, 38px);
+    z-index: 12;
+    animation: introTextPop 0.9s ease-out 0.2s both;
+}
+
+/* LOGO - EXACT SCREEN CENTRE */
+.intro-logo-ring {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    translate: none !important;
+
+    width: 230px;
+    height: 230px;
+    margin: 0 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* INNER LOGO FRAME */
+.intro-inner-ring {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* LOGO IMAGE */
+.intro-logo-ring img {
+    display: block;
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    object-position: center;
+    margin: auto;
+}
+
+/* TAGLINE BELOW LOGO */
+.intro-content > p {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 135px);
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    animation: introTextPop 0.9s ease-out 0.4s both;
+    z-index: 12;
+}
+
+/* INTRO LINE */
+.intro-line {
+    display: none;
+}
+
+/* LOADING BAR */
+.intro-loader {
+    position: absolute;
+    top: calc(50% + 180px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    z-index: 12;
+}
+
+/* LOADING TEXT */
+.intro-loading-text {
+    position: absolute;
+    top: calc(50% + 205px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    z-index: 12;
+    animation: introTextPop 0.9s ease-out 0.6s both;
+}
+
+/* POP-UP ANIMATION */
+@keyframes introTextPop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 25px) scale(0.85);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -5px) scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .intro-logo-ring {
+        width: 190px;
+        height: 190px;
+    }
+
+    .intro-welcome {
+        top: calc(50% - 150px);
+    }
+
+    .intro-content h1 {
+        top: calc(50% - 115px);
+        font-size: 22px;
+    }
+
+    .intro-content > p {
+        top: calc(50% + 115px);
+        font-size: 11px;
+    }
+
+    .intro-loader {
+        top: calc(50% + 155px);
+    }
+
+    .intro-loading-text {
+        top: calc(50% + 180px);
+        font-size: 9px;
+    }
+}
+/* CLUB TITLE - MORE SPACE ABOVE LOGO */
+.intro-content h1 {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 155px);
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 90%;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(22px, 4vw, 38px);
+    z-index: 12;
+    animation: introTextPop 0.9s ease-out 0.2s both;
+}

@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Admin Dashboard | ITM Performing Arts Club</title>
+
+    <link rel="stylesheet" href="CSS/arts-style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #180f20;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #24152c;
+            padding: 25px 18px;
+            border-right: 1px solid #573453;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #573453;
+        }
+
+        .sidebar-brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 17px;
+            margin-top: 12px;
+        }
+
+        .sidebar-brand p {
+            color: #d9a2ce;
+            font-size: 12px;
+        }
+
+        .sidebar-menu {
+            margin-top: 25px;
+        }
+
+        .sidebar-menu button {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 8px;
+            text-align: left;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #e9d9eb;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .sidebar-menu button:hover,
+        .sidebar-menu button.active {
+            background: #793c70;
+            color: #fff;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 27px;
+            margin: 0 0 8px;
+        }
+
+        .dashboard-header p {
+            color: #c8aecb;
+            margin: 0;
+        }
+
+        .logout-btn {
+            padding: 11px 20px;
+            border: 1px solid #c45b91;
+            border-radius: 7px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #793c70;
+        }
+
+        .division-panel {
+            background: #291a32;
+            padding: 22px;
+            border: 1px solid #573453;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .division-panel label {
+            display: block;
+            margin-bottom: 12px;
+            color: #e5b4da;
+            font-weight: bold;
+        }
+
+        .division-panel select {
+            width: 100%;
+            max-width: 350px;
+            padding: 13px;
+            border-radius: 7px;
+            background: #1b1122;
+            color: white;
+            border: 1px solid #87517e;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #291a32;
+            border: 1px solid #573453;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .stat-card p {
+            color: #d1afd0;
+            margin: 0 0 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin: 0;
+            color: #f1a5d0;
+        }
+
+        .dashboard-content {
+            background: #291a32;
+            border: 1px solid #573453;
+            border-radius: 12px;
+            padding: 25px;
+            min-height: 250px;
+        }
+
+        .dashboard-content h2 {
+            margin-top: 0;
+        }
+
+        .dashboard-content p {
+            color: #d1bfd3;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .dashboard-main {
+                padding: 20px 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+        }
+
+/* =================================
+   MANAGE EVENTS - PREMIUM LAYOUT
+================================= */
+
+#dashboard-content #event-form {
+    max-width: 850px;
+    margin: 25px 0;
+    padding: 30px;
+    background: #24152c;
+    border: 1px solid #704568;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#dashboard-content #event-form h3 {
+    color: #f1a5d0;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+#dashboard-content #event-form label {
+    display: block;
+    color: #e5b4da;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+#dashboard-content #event-form input,
+#dashboard-content #event-form textarea,
+#dashboard-content #event-form select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: #180f20;
+    border: 1px solid #704568;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+#dashboard-content #event-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#dashboard-content #event-form input:focus,
+#dashboard-content #event-form textarea:focus,
+#dashboard-content #event-form select:focus {
+    outline: none;
+    border-color: #f1a5d0;
+}
+
+#dashboard-content #event-form button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#dashboard-content #save-event-btn {
+    background: #d879ad;
+    color: #180f20;
+}
+
+#dashboard-content #cancel-edit-btn {
+    background: #604365;
+    color: white;
+}
+
+#dashboard-content #events-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+#dashboard-content #events-list > div {
+    background: #24152c;
+    border: 1px solid #704568 !important;
+    border-radius: 14px !important;
+    padding: 24px !important;
+    margin: 0 !important;
+    transition: 0.3s;
+}
+
+#dashboard-content #events-list > div:hover {
+    border-color: #d879ad !important;
+    transform: translateY(-3px);
+}
+
+#dashboard-content #events-list h3 {
+    color: #f1a5d0;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+#dashboard-content #events-list p {
+    color: #d1bfd3;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+#dashboard-content #events-list button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 12px 8px 0 0;
+}
+
+#dashboard-content #events-list button[data-edit] {
+    background: #d9a441;
+    color: #24152c;
+}
+
+#dashboard-content #events-list button[data-delete] {
+    background: #bd536b;
+    color: white;
+}
+
+#dashboard-content #events-list button:hover,
+#dashboard-content #event-form button:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    #dashboard-content #event-form {
+        padding: 18px;
+    }
+
+    #dashboard-content #events-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================================
+   GALLERY MANAGEMENT - PREMIUM DESIGN
+================================== */
+
+.gallery-page {
+    width: 100%;
+    padding: 10px 0 30px;
+}
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.gallery-header h2 {
+    color: #f1a5d0;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.gallery-header p,
+.gallery-section-heading p {
+    color: #c9b5cc;
+    font-size: 14px;
+}
+
+.gallery-division {
+    background: #42243f;
+    color: #f1a5d0;
+    padding: 10px 18px;
+    border: 1px solid #87517a;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* UPLOAD PANEL */
+
+.gallery-upload-card {
+    background: #24152c;
+    border: 1px solid #704568;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 38px;
+    max-width: 950px;
+}
+
+.gallery-section-heading {
+    margin-bottom: 22px;
+}
+
+.gallery-section-heading h3 {
+    color: #f1a5d0;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.gallery-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.gallery-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.gallery-field label {
+    color: #e5b4da;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gallery-field input,
+.gallery-field textarea,
+.gallery-field select {
+    width: 100%;
+    padding: 13px;
+    background: #180f20;
+    color: white;
+    border: 1px solid #704568;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.gallery-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.gallery-field input:focus,
+.gallery-field textarea:focus,
+.gallery-field select:focus {
+    outline: none;
+    border-color: #e58bc0;
+}
+
+.gallery-field small {
+    color: #a995ad;
+    font-size: 12px;
+}
+
+.gallery-full {
+    grid-column: 1 / -1;
+}
+
+.gallery-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.gallery-form-footer button {
+    background: #d879ad;
+    color: #180f20;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.gallery-form-footer button:hover {
+    background: #f1a5d0;
+}
+
+.gallery-form-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#gallery-message {
+    color: #e5b4da;
+    font-size: 13px;
+}
+
+/* GALLERY COLLECTION */
+
+.gallery-collection {
+    margin-top: 35px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.gallery-grid > div {
+    background: #24152c;
+    border: 1px solid #704568;
+    border-radius: 13px;
+    padding: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.gallery-grid > div:hover {
+    transform: translateY(-4px);
+    border-color: #d879ad;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 13px;
+}
+
+.gallery-grid h3 {
+    color: #f1a5d0;
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.gallery-grid p {
+    color: #c9b5cc;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 7px 0;
+}
+
+.gallery-grid button {
+    background: #bd536b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.gallery-grid button:hover {
+    background: #d46b83;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+    .gallery-upload-card {
+        padding: 18px;
+    }
+
+    .gallery-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-full {
+        grid-column: auto;
+    }
+
+    .gallery-header h2 {
+        font-size: 23px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <img src="Images/arts-logo.jpeg"
+                     alt="Performing Arts Club Logo">
+
+                <h2>ITM PERFORMING ARTS</h2>
+                <p>SUPER ADMIN PANEL</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <button class="active" data-section="overview">
+                    Dashboard Overview
+                </button>
+
+                <button data-section="events">
+                    Manage Events
+                </button>
+
+                <button data-section="gallery">
+                    Manage Gallery
+                </button>
+
+                <button data-section="activities">
+                    Manage Activities
+                </button>
+
+                <button data-section="announcements">
+                    Announcements
+                </button>
+
+                <button data-section="team">
+                    Manage Team
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Super Admin Dashboard</h1>
+                    <p>Manage Arts, Dance and Music from one place.</p>
+                </div>
+
+                <button class="logout-btn" id="logout-btn">
+                    Logout
+                </button>
+
+            </header>
+
+            <!-- DIVISION SELECTOR -->
+            <section class="division-panel">
+
+                <label for="division-select">
+                    SELECT CLUB DIVISION
+                </label>
+
+                <select id="division-select">
+                    <option value="arts">ITM Performing Arts Club</option>
+                    <option value="dance">Dance Club</option>
+                    <option value="music">Music Club</option>
+                </select>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Events</p>
+                    <h2 id="total-events">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Gallery Images</p>
+                    <h2 id="total-gallery">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Activities</p>
+                    <h2 id="total-activities">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Announcements</p>
+                    <h2 id="total-announcements">0</h2>
+                </div>
+
+            </section>
+
+            <!-- CONTENT AREA -->
+            <section class="dashboard-content" id="dashboard-content">
+
+                <h2>Welcome, Super Admin!</h2>
+
+                <p>
+                    You have centralized control over the ITM Performing
+                    Arts Club, Dance Club and Music Club.
+                </p>
+
+                <p>
+                    Select a section from the sidebar to manage your
+                    website content.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/supabase-config.js"></script>
+    <script src="JS/admin-dashboard.js"></script>
+
+</body>
+</html>
